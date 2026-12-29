@@ -1,0 +1,18 @@
+# SKY SMP — Season 3
+
+> SKY SMP is a playful, zero pay-to-win Minecraft: Bedrock Edition (1.26.70) server featuring a protected Lobby Hub, claimed Survival SMP, and an auto-resetting Kit PvP Arena. Server IP and port are currently marked Coming Soon ahead of public launch.
+
+## Pages
+- [Home](https://skyrealm.fun/): Overview of SKY SMP Season 3, 3 game modes (Lobby, Survival SMP, PvP Arena), 4 PvP kits (Warrior, Archer, Tank, Berserker), Dimension Lock roadmap (Overworld open; Nether & End locked), rules, balanced economy, and crew.
+- [Commands Spellbook](https://skyrealm.fun/commands): Searchable list of 24 player commands across Hub, Survival, Economy, PvP, and Social categories with cost/cooldown tags and one-tap copy.
+- [SKY Store (Coming Soon)](https://skyrealm.fun/store): Preview of upcoming EULA-safe, cosmetic-only perks (chat tags, lobby particles, server-wide celebrations). Real payments are not active yet.
+- [Devlog & Blog](https://skyrealm.fun/blog): Season 3 development updates, dimension unlock roadmap, Kit PvP design, and land claim/economy notes.
+- [About & Contact](https://skyrealm.fun/about): Mission, crew (chriz3656 — creator/owner; Gemini Helium (AI) — plugin engineer), tech stack (PowerNukkitX 3.0.8, SkyRealmCore v2.18.0), and contact channels.
+- [Terms of Service](https://skyrealm.fun/terms): Draft server terms, conduct rules, and future store/refund guidelines.
+- [Privacy Policy](https://skyrealm.fun/privacy): Plain-language summary of localStorage use on the website and basic gameplay data stored by the server.
+
+## Community & Links
+- Discord: https://discord.gg/BvKnZB9xZj
+- GitHub: https://github.com/chriz-3656
+- Server Status: IP & Port Coming Soon (do not fabricate a live IP address or port).
+- Disclaimer: Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
