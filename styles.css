@@ -1174,6 +1174,141 @@ body.party-mode .brand-logo-mini { animation: logoSpin 1.4s ease-in-out infinite
   .split-grid { grid-template-columns: 1fr; }
   .mc-slots { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
 }
+/* ==================== Multi-page Extras: Store, Blog, About, Legal, 404 ==================== */
+.inline-link {
+  color: var(--orange-lo);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+[data-theme="dark"] .inline-link { color: #fde68a; }
+.prose-p { margin: 0 0 1rem; color: var(--ink-muted); font-size: 0.98rem; }
+
+/* Store */
+.store-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  background: var(--amber-soft);
+}
+.store-notice p { margin: 0; flex: 1 1 280px; font-size: 0.95rem; }
+.store-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.15rem; margin-bottom: 1.75rem; }
+.store-card { overflow: hidden; display: flex; flex-direction: column; }
+.store-card:hover { transform: translateY(-4px); }
+.store-art {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  border-bottom: 4px solid var(--border);
+  overflow: hidden;
+}
+.store-art img { max-width: 82%; max-height: 82%; object-fit: contain; border-radius: 10px; filter: drop-shadow(0 8px 10px rgba(0,0,0,0.3)); }
+.store-art-orange { background: linear-gradient(135deg, #fb923c, #f97316); }
+.store-art-purple { background: linear-gradient(135deg, #7e22ce, #4c1d95); }
+.store-art-green { background: linear-gradient(135deg, #4ade80, #16a34a); }
+.store-art-cyan { background: linear-gradient(135deg, #38bdf8, #0369a1); }
+.store-ribbon {
+  position: absolute;
+  bottom: 8px; left: 10px;
+  font-family: var(--font-pixel);
+  font-size: 0.56rem;
+  background: #fef08a; color: #431407;
+  border: 2px solid var(--border);
+  padding: 0.16rem 0.48rem;
+  border-radius: 6px;
+}
+.store-body { padding: 1.15rem; display: flex; flex-direction: column; flex: 1; }
+.store-body h3 { margin: 0 0 0.2rem; font-family: var(--font-pixel); font-size: 1rem; }
+.store-price { margin: 0 0 0.7rem; font-family: var(--font-pixel); font-size: 0.74rem; color: var(--orange-lo); }
+[data-theme="dark"] .store-price { color: #fde68a; }
+.store-body .pixel-list { margin-bottom: 1rem; font-size: 0.88rem; }
+.store-actions { margin-top: auto; }
+.wish-btn { width: 100%; }
+.wish-btn.voted {
+  background: linear-gradient(180deg, #4ade80, var(--green));
+  text-shadow: 1.5px 1.5px 0 #14532d;
+}
+.store-roadmap { padding: 1.5rem; }
+.tips-grid-compact { margin-top: 0; margin-bottom: 1.25rem; }
+.mini-step {
+  padding: 1rem;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: var(--surface-alt);
+}
+.mini-step strong { display: block; font-family: var(--font-pixel); font-size: 0.8rem; margin-bottom: 0.35rem; }
+.mini-step p { margin: 0; font-size: 0.9rem; color: var(--ink-muted); }
+.store-cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* Blog */
+.blog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem; }
+.blog-card { overflow: hidden; display: flex; flex-direction: column; }
+.blog-art { aspect-ratio: 16 / 9; border-bottom: 4px solid var(--border); overflow: hidden; }
+.blog-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.blog-body { padding: 1.3rem; }
+.blog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; margin-bottom: 0.6rem; font-size: 0.86rem; color: var(--ink-muted); font-weight: 600; }
+.blog-body h2 { margin: 0 0 0.45rem; font-family: var(--font-pixel); font-size: 1.12rem; line-height: 1.3; }
+.blog-body > p { margin: 0 0 0.85rem; color: var(--ink-muted); }
+.blog-more {
+  border-top: 2px dashed color-mix(in srgb, var(--border) 25%, transparent);
+  padding-top: 0.65rem;
+}
+.blog-more summary {
+  cursor: pointer;
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
+  color: var(--orange-lo);
+}
+[data-theme="dark"] .blog-more summary { color: #fde68a; }
+.blog-more p { margin: 0.55rem 0 0; font-size: 0.92rem; color: var(--ink-muted); }
+
+/* Contact Card */
+.contact-card-box { display: grid; gap: 0.6rem; }
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: var(--surface-alt);
+}
+.contact-row span { display: grid; }
+.contact-row small { color: var(--ink-muted); font-size: 0.82rem; }
+
+/* Legal Prose Card */
+.legal-card { padding: clamp(1.35rem, 3.5vw, 2.25rem); max-width: 860px; margin-inline: auto; }
+.legal-note {
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  border: 2px solid var(--border);
+  background: var(--amber-soft);
+  font-size: 0.92rem;
+  margin: 0.75rem 0 1.25rem;
+}
+.legal-card h2 { margin: 1.35rem 0 0.45rem; font-family: var(--font-pixel); font-size: 1rem; }
+.legal-card p, .legal-card li { color: var(--ink-muted); font-size: 0.96rem; }
+.legal-card ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; }
+
+/* 404 Void Rescue */
+.void-wrap { min-height: 58vh; display: grid; place-items: center; }
+.void-card { padding: clamp(1.75rem, 4vw, 2.75rem); max-width: 580px; text-align: center; }
+.void-card p { color: var(--ink-muted); font-size: 1.02rem; }
+.void-actions { justify-content: center; margin-top: 1.15rem; }
+.footer-mini-links { display: flex; gap: 1rem; font-family: var(--font-pixel); font-size: 0.68rem; }
+.footer-mini-links a:hover { color: #fbbf24; }
+
+@media (max-width: 980px) {
+  .store-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .blog-grid { grid-template-columns: 1fr; }
+}
 @media (max-width: 560px) {
   .container { width: min(100% - 1.25rem, 1140px); }
   .nav-inner { height: 64px; gap: 0.5rem; }
@@ -1183,7 +1318,7 @@ body.party-mode .brand-logo-mini { animation: logoSpin 1.4s ease-in-out infinite
   .official-logo { width: min(230px, calc(100vw - 2.5rem)); }
   .logo-season-ribbon { right: 0; bottom: 0; font-size: 0.62rem; }
   .lucky-art-btn { width: 205px; }
-  .modes-grid, .rules-grid, .cmd-grid, .gates-grid, .tips-grid { grid-template-columns: 1fr; }
+  .modes-grid, .rules-grid, .cmd-grid, .gates-grid, .tips-grid, .store-grid { grid-template-columns: 1fr; }
   .ip-divider { display: none; }
   .ip-row { flex-direction: column; align-items: stretch; gap: 0.5rem; }
   .ip-code { font-size: 0.94rem; white-space: normal; overflow-wrap: anywhere; }
