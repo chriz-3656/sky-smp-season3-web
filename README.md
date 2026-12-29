@@ -13,8 +13,10 @@ Playful Minecraft: Bedrock Edition (`1.26.70`) server website in a separate fold
 - Authentic **Minecraft Chest/Hotbar** PvP Kit Viewer with custom pixel-vector SVG icons (`Warrior`, `Archer`, `Tank`, `Berserker` — synced with `PvpService.java`)
 - Custom 3D **Dimension Gates** (`portal-overworld.jpg`, `portal-nether.jpg`, `portal-end.jpg`, `portal-vps.jpg`)
 - Separate **`commands.html` Player Spellbook** page with deep links (`?cat=survival`), cost/cooldown tags, `/` search shortcut, and clear button
+- **`store.html` (SKY STORE — Coming Soon)**: cosmetic-only / EULA-safe preview with local hype votes (`skysmp-wishes`)
+- **`blog.html`** (Season 3 devlog), **`about.html`** (mission, tech stack, Crew & Contact Card), **`terms.html`**, **`privacy.html`**, and **`404.html`** (Void Rescue page)
+- **SEO & Discovery**: `robots.txt`, `sitemap.xml`, `llms.txt`, canonical links, OpenGraph/Twitter Card metatags, and `JSON-LD` schema
 - **6 Hidden Easter Eggs** (Konami Party Mode, Drop-Item Logo, Portal Knocker, Forbidden Command, `chriz3656` Owner Crown, and Grass Footer Creeper) tracked in a native `<dialog>` Secrets modal
-- **`chriz3656`** live GitHub profile avatar with offline fallback, **Rules Notice Board**, **Emerald Economy Ledger**, and **Grassy Footer**
 
 ## Updating the IP / Port
 Edit `SITE_CONFIG` at the top of `app.js` (set `serverReady: true`, `host`, and `port`) and update the HTML labels when ready to launch. Make sure your DNS records point to your active server/tunnel/VPS!
