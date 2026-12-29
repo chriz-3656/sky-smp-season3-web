@@ -623,7 +623,7 @@ function initThemeAndSfx() {
   document.getElementById("sfxIcon").innerHTML = UI_SVGS.sfxOff;
 
   const saved = localStorage.getItem("skysmp-theme");
-  document.documentElement.setAttribute("data-theme", saved === "dark" ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", saved === "light" ? "light" : "dark");
   document.getElementById("themeToggle").addEventListener("click", () => {
     const cur = document.documentElement.getAttribute("data-theme");
     const next = cur === "dark" ? "light" : "dark";
