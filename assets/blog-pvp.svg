@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="0.48" stop-color="#f97316"/><stop offset="1" stop-color="#7c2d12"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#b45309"/></linearGradient>
+    <radialGradient id="fireGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fef08a" stop-opacity="0.9"/><stop offset="1" stop-color="#f97316" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#sky)"/>
+  <!-- Blocky Clouds -->
+  <g fill="#fff7ed" opacity="0.88" stroke="#9a3412" stroke-width="3">
+    <rect x="64" y="62" width="120" height="30"/><rect x="92" y="42" width="64" height="22"/>
+    <rect x="748" y="76" width="144" height="32"/><rect x="782" y="52" width="76" height="24"/>
+  </g>
+  <!-- Sun -->
+  <rect x="432" y="68" width="96" height="96" fill="#fef08a" stroke="#f59e0b" stroke-width="6"/>
+
+  <!-- Sky Arena Island Base -->
+  <g stroke="#2b1708" stroke-width="5" stroke-linejoin="round">
+    <polygon points="80,350 480,252 880,350 480,458" fill="url(#floor)"/>
+    <polygon points="80,350 480,458 480,536 80,420" fill="#92400e"/>
+    <polygon points="480,458 880,350 880,420 480,536" fill="#572608"/>
+    <!-- Checker sandstone grid -->
+    <polygon points="280,348 480,298 680,348 480,400" fill="#f59e0b" opacity="0.45" stroke="#7c2d12"/>
+  </g>
+
+  <!-- Floating Regenerating Blocks -->
+  <g stroke="#2b1708" stroke-width="4" stroke-linejoin="round">
+    <polygon points="150,248 184,232 218,248 184,264" fill="#fde047"/>
+    <polygon points="150,248 184,264 184,296 150,280" fill="#f59e0b"/>
+    <polygon points="184,264 218,248 218,280 184,296" fill="#b45309"/>
+    <polygon points="742,226 776,210 810,226 776,242" fill="#fde047"/>
+    <polygon points="742,226 776,242 776,274 742,258" fill="#f59e0b"/>
+    <polygon points="776,242 810,226 810,258 776,274" fill="#b45309"/>
+  </g>
+
+  <!-- 2 Fire Braziers -->
+  <circle cx="152" cy="272" r="56" fill="url(#fireGlow)"/>
+  <circle cx="808" cy="272" r="56" fill="url(#fireGlow)"/>
+  <g stroke="#2b1708" stroke-width="4" stroke-linejoin="round">
+    <rect x="132" y="294" width="40" height="44" fill="#57534e"/>
+    <path d="M138 294 L148 258 L158 278 L166 250 L170 294 Z" fill="#fde047"/>
+    <rect x="788" y="294" width="40" height="44" fill="#57534e"/>
+    <path d="M794 294 L802 252 L812 276 L822 256 L824 294 Z" fill="#fde047"/>
+  </g>
+
+  <!-- 4 Kit Pedestals -->
+  <g stroke="#2b1708" stroke-width="5" stroke-linejoin="round">
+    <!-- Pedestal 1: Warrior (Iron Sword) -->
+    <rect x="234" y="302" width="76" height="62" fill="#cbd5e1"/>
+    <rect x="226" y="292" width="92" height="16" fill="#f1f5f9"/>
+    <g transform="translate(232,190) scale(4.8)">
+      <path d="M11 2h3v3l-7 7-2-2z" fill="#e2e8f0" stroke="#1e293b" stroke-width="0.9"/>
+      <path d="M4 9l3 3-1 1-1-1-2 2-1-1 2-2-1-1z" fill="#92400e" stroke="#431407" stroke-width="0.7"/>
+    </g>
+
+    <!-- Pedestal 2: Archer (Bow) -->
+    <rect x="372" y="280" width="76" height="66" fill="#cbd5e1"/>
+    <rect x="364" y="270" width="92" height="16" fill="#f1f5f9"/>
+    <g transform="translate(372,172) scale(4.8)">
+      <path d="M4 2c7 0 10 3 10 10" fill="none" stroke="#78350f" stroke-width="2.2"/>
+      <path d="M4 2v10h10" fill="none" stroke="#f8fafc" stroke-width="0.9"/>
+      <path d="M3 13L12 4" stroke="#fbbf24" stroke-width="1.1"/>
+    </g>
+
+    <!-- Pedestal 3: Tank (Diamond Chestplate) -->
+    <rect x="510" y="280" width="76" height="66" fill="#cbd5e1"/>
+    <rect x="502" y="270" width="92" height="16" fill="#f1f5f9"/>
+    <g transform="translate(508,176) scale(4.8)">
+      <path d="M2 3h4v2h4V3h4v4h-2v6H4V7H2z" fill="#22d3ee" stroke="#083344" stroke-width="0.9"/>
+      <rect x="6" y="6" width="4" height="5" fill="#cffafe" stroke="none"/>
+    </g>
+
+    <!-- Pedestal 4: Berserker (Ender Pearl + Sparkles) -->
+    <rect x="648" y="302" width="76" height="62" fill="#cbd5e1"/>
+    <rect x="640" y="292" width="92" height="16" fill="#f1f5f9"/>
+    <circle cx="686" cy="238" r="32" fill="#0d9488" stroke="#042f2e" stroke-width="6"/>
+    <circle cx="678" cy="228" r="14" fill="#2dd4bf" stroke="none"/>
+    <rect x="668" y="218" width="9" height="9" fill="#ccfbf1" stroke="none"/>
+  </g>
+
+  <!-- Golden Reset Sparkles -->
+  <g fill="#fef08a" stroke="#7c2d12" stroke-width="3">
+    <path d="M480 184 L488 206 L510 214 L488 222 L480 244 L472 222 L450 214 L472 206 Z"/>
+    <rect x="292" y="160" width="12" height="12"/><rect x="626" y="152" width="12" height="12"/>
+  </g>
+</svg>
