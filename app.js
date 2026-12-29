@@ -8,16 +8,17 @@ const SITE_CONFIG = {
   season: "Season 3",
   bedrockVersion: "1.26.70",
   discordUrl: "https://discord.gg/BvKnZB9xZj",
+  serverReady: false, // Flip to true and enter your live host/port on launch day!
   connections: {
     public: {
-      host: "play.skyrealm.fun",
-      port: "19132",
-      note: 'Xbox Live auth &amp; allowlist ON &mdash; drop your gamertag in Discord to join!'
+      host: "Coming Soon",
+      port: "Coming Soon",
+      note: 'Server IP &amp; port drop on launch day &mdash; join Discord for early updates!'
     },
     lan: {
-      host: "Host Wi-Fi IP",
-      port: "19132",
-      note: 'Same Wi-Fi/hotspot as the server laptop? Use the IP printed by <code>START-SKY-SMP.bat</code>.'
+      host: "Coming Soon",
+      port: "Coming Soon",
+      note: 'LAN &amp; private testing details are shared directly inside Discord!'
     }
   }
 };
@@ -326,9 +327,19 @@ function renderConnection(mode) {
     t.classList.toggle("active", act);
     t.setAttribute("aria-selected", String(act));
   });
-  const pub = SITE_CONFIG.connections.public;
-  document.getElementById("launchMcBtn").href =
-    `minecraft://?addExternalServer=${encodeURIComponent(SITE_CONFIG.serverName)}|${pub.host}:${pub.port}`;
+  const launchBtn = document.getElementById("launchMcBtn");
+  if (launchBtn) {
+    if (SITE_CONFIG.serverReady) {
+      const pub = SITE_CONFIG.connections.public;
+      launchBtn.href = `minecraft://?addExternalServer=${encodeURIComponent(SITE_CONFIG.serverName)}|${pub.host}:${pub.port}`;
+      launchBtn.removeAttribute("target");
+      launchBtn.textContent = "PLAY NOW";
+    } else {
+      launchBtn.href = SITE_CONFIG.discordUrl;
+      launchBtn.target = "_blank";
+      launchBtn.textContent = "LAUNCHING SOON";
+    }
+  }
 }
 
 function renderKit(id) {
@@ -585,7 +596,7 @@ function initEasterEggs() {
 
   // Friendly DevTools console egg
   console.log(
-    "%cSKY SMP • SEASON 3%c\nPlay: play.skyrealm.fun:19132\nPsst... try ↑↑↓↓←→←→BA, tap the footer Creeper, or search 'herobrine' on commands.html!",
+    "%cSKY SMP • SEASON 3%c\nIP & Port: Coming Soon!\nPsst... try ↑↑↓↓←→←→BA, tap the footer Creeper, or search 'herobrine' on commands.html!",
     "background:#ff7f02;color:#fff;font-weight:bold;padding:4px 8px;border-radius:4px;",
     "color:#4ade80;font-weight:bold;"
   );
@@ -663,6 +674,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const copyIpBtn = document.getElementById("copyIpBtn");
   if (copyIpBtn) {
     copyIpBtn.addEventListener("click", (e) => {
+      if (!SITE_CONFIG.serverReady) {
+        playBeep(440, 0.08, "triangle");
+        spawnSparks(e.clientX, e.clientY, ["#fb923c", "#fde047", "#ffffff"], 8);
+        showToast("COMING SOON! JOIN DISCORD FOR LAUNCH DAY.");
+        return;
+      }
       if (activeMode === "lan") {
         showToast("CHECK WI-FI IP IN START-SKY-SMP.BAT");
         return;
@@ -675,7 +692,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const subCopyIp = document.getElementById("subCopyIp");
   if (subCopyIp) {
-    subCopyIp.addEventListener("click", (e) => copyText("play.skyrealm.fun:19132", "IP", e));
+    subCopyIp.addEventListener("click", (e) => {
+      if (!SITE_CONFIG.serverReady) {
+        playBeep(440, 0.08, "triangle");
+        spawnSparks(e.clientX, e.clientY, ["#fb923c", "#fde047", "#ffffff"], 8);
+        showToast("COMING SOON! JOIN DISCORD FOR LAUNCH DAY.");
+        return;
+      }
+      const c = SITE_CONFIG.connections.public;
+      copyText(`${c.host}:${c.port}`, "IP", e);
+    });
   }
 
   document.querySelectorAll(".cmd-chip").forEach((chip) => {
