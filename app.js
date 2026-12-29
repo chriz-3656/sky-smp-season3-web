@@ -708,6 +708,48 @@ document.addEventListener("DOMContentLoaded", () => {
     chip.addEventListener("click", (e) => copyText(chip.dataset.cmd, "CMD", e));
   });
 
+  // Generic copy buttons (Contact Card, About page, etc.)
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", (e) => copyText(btn.dataset.copy, btn.dataset.label || "TEXT", e));
+  });
+
+  // Store preview local hype votes (zero real payments!)
+  const wishBtns = document.querySelectorAll(".wish-btn");
+  if (wishBtns.length > 0) {
+    const getWishes = () => {
+      try {
+        const arr = JSON.parse(localStorage.getItem("skysmp-wishes") || "[]");
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch { return new Set(); }
+    };
+    const syncWishes = () => {
+      const wishes = getWishes();
+      const total = document.getElementById("wishTotal");
+      if (total) total.textContent = `${wishes.size} HYPE`;
+      wishBtns.forEach((b) => {
+        const voted = wishes.has(b.dataset.wish);
+        b.classList.toggle("voted", voted);
+        b.textContent = voted ? "Hyped!" : "Vote Hype";
+        b.setAttribute("aria-pressed", String(voted));
+      });
+    };
+    wishBtns.forEach((b) => {
+      b.addEventListener("click", (e) => {
+        const wishes = getWishes();
+        const key = b.dataset.wish;
+        if (wishes.has(key)) { wishes.delete(key); } else {
+          wishes.add(key);
+          spawnSparks(e.clientX, e.clientY, ["#4ade80", "#fde047", "#fb923c"], 10);
+          playBeep(680, 0.09, "triangle");
+          showToast("HYPE VOTE SAVED! (CHECKOUT COMING SOON)");
+        }
+        try { localStorage.setItem("skysmp-wishes", JSON.stringify([...wishes])); } catch {}
+        syncWishes();
+      });
+    });
+    syncWishes();
+  }
+
   document.querySelectorAll(".kit-tab").forEach((tab) => {
     tab.addEventListener("click", () => {
       document.querySelectorAll(".kit-tab").forEach((t) => {
