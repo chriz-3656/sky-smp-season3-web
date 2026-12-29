@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SKY SMP — Season 3 | Minecraft Bedrock Server (play.skyrealm.fun)</title>
+  <meta name="description" content="Join SKY SMP Season 3 on Minecraft Bedrock 1.26.70! IP: play.skyrealm.fun Port: 19132. Protected Lobby, Claimed Survival SMP, and Kit PvP Arena.">
+  <meta name="theme-color" content="#ff7f02">
+  <meta property="og:title" content="SKY SMP — Season 3">
+  <meta property="og:description" content="IP: play.skyrealm.fun:19132 • Lobby • Survival SMP • Kit PvP Arena • Bedrock 1.26.70">
+  <meta property="og:image" content="assets/sky-smp-logo.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/sky-smp-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="home">
+  <!-- Live XP scroll progress bar -->
+  <div class="xp-strip" aria-hidden="true">
+    <div class="xp-fill" id="xpFill"></div>
+    <span class="xp-lvl" id="xpLvl">LVL 1</span>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="SKY SMP Season 3 Home">
+        <img class="brand-logo-mini" src="assets/sky-smp-logo.jpg" alt="SKY SMP official logo">
+        <span class="brand-text">
+          <strong>SKY SMP</strong>
+          <span class="season-badge">S3</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#modes">Worlds</a>
+        <a href="#kits">Kits</a>
+        <a href="#gates">Portals</a>
+        <a href="commands.html">Commands</a>
+        <a href="#rules">Rules</a>
+        <a href="#faq">Join</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="voxel-icon-btn" id="sfxToggle" type="button" aria-label="Toggle 8-bit sound effects" title="8-bit Sound FX: OFF">
+          <span id="sfxIcon" aria-hidden="true"></span>
+        </button>
+        <button class="voxel-icon-btn" id="themeToggle" type="button" aria-label="Toggle day or night theme" title="Switch Day / Night">
+          <span class="day-icon" aria-hidden="true"></span>
+          <span class="night-icon" aria-hidden="true"></span>
+        </button>
+        <a class="voxel-btn btn-discord nav-discord" href="https://discord.gg/BvKnZB9xZj" target="_blank" rel="noopener noreferrer">
+          Discord
+        </a>
+        <button class="voxel-icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#modes">Worlds</a>
+      <a href="#kits">PvP Kits</a>
+      <a href="#gates">Dimension Portals</a>
+      <a href="commands.html">Commands</a>
+      <a href="#rules">Rules</a>
+      <a href="#faq">How to Join</a>
+      <a class="voxel-btn btn-discord" href="https://discord.gg/BvKnZB9xZj" target="_blank" rel="noopener noreferrer">Join Discord</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Full-Bleed Illustrated Sky Island Hero -->
+    <section class="hero-stage">
+      <div class="hero-bg-art" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy reveal in">
+          <div class="hero-badges">
+            <span class="pixel-tag tag-orange">SEASON 3 LIVE</span>
+            <span class="pixel-tag tag-green">BEDROCK 1.26.70</span>
+          </div>
+
+          <!-- Official SKY SMP Logo (transparent cutout) -->
+          <div class="official-logo-wrap">
+            <img class="official-logo" src="assets/sky-smp-logo.png" alt="SKY SMP Official Logo">
+            <span class="logo-season-ribbon">SEASON 3</span>
+          </div>
+
+          <p class="hero-lead">
+            Build your dream base, claim your turf, trade with friends, and clash inside our
+            self-resetting Kit PvP Arena &mdash; built for pure Bedrock fun with zero pay-to-win!
+          </p>
+
+          <!-- Chunky IP Banner -->
+          <div class="ip-banner voxel-card">
+            <div class="ip-tabs" role="tablist" aria-label="Server address mode">
+              <button class="ip-tab active" type="button" role="tab" aria-selected="true" data-mode="public">play.skyrealm.fun</button>
+              <button class="ip-tab" type="button" role="tab" aria-selected="false" data-mode="lan">Local / LAN</button>
+            </div>
+            <div class="ip-row">
+              <div class="ip-block">
+                <span class="ip-label">SERVER IP</span>
+                <code class="ip-code" id="displayHost">play.skyrealm.fun</code>
+              </div>
+              <div class="ip-divider" aria-hidden="true"></div>
+              <div class="ip-block ip-port-block">
+                <span class="ip-label">PORT</span>
+                <code class="ip-code" id="displayPort">19132</code>
+              </div>
+              <button class="voxel-btn btn-orange" id="copyIpBtn" type="button">COPY IP</button>
+            </div>
+            <p class="ip-hint" id="connectNote">
+              Xbox Live auth &amp; allowlist ON &mdash; drop your gamertag in Discord to join!
+            </p>
+          </div>
+
+          <div class="hero-actions">
+            <a class="voxel-btn btn-green btn-lg" id="launchMcBtn" href="minecraft://?addExternalServer=SKY%20SMP|play.skyrealm.fun:19132">
+              PLAY NOW
+            </a>
+            <a class="voxel-btn btn-cream btn-lg" href="https://discord.gg/BvKnZB9xZj" target="_blank" rel="noopener noreferrer">
+              Get Allowlisted
+            </a>
+          </div>
+        </div>
+
+        <!-- Custom Illustrated Interactive Lucky Block Toy (transparent cutout) -->
+        <aside class="hero-playground reveal in">
+          <div class="lucky-stage">
+            <div class="float-label" id="luckyPopup" aria-live="polite"></div>
+
+            <button class="lucky-art-btn" id="luckyBlock" type="button" aria-label="Tap the Lucky Block to win bonus SKY SMP loot!">
+              <img src="assets/lucky-block.png" alt="Tap the SKY SMP Lucky Block">
+            </button>
+
+            <div class="toy-hud-pill">
+              <div class="toy-hud">
+                <div class="toy-hearts" id="toyHearts" aria-label="Hits remaining"></div>
+                <div class="toy-coins">
+                  <span class="coin-gem" aria-hidden="true"></span>
+                  <strong id="toyCoins">$500</strong>
+                </div>
+              </div>
+              <p class="toy-caption">Tap the Lucky Block for loot!</p>
+            </div>
+          </div>
+
+          <div class="mini-stats">
+            <div class="mini-stat stat-amber"><strong>3</strong><span>Worlds</span></div>
+            <div class="mini-stat stat-green"><strong>4</strong><span>PvP Kits</span></div>
+            <div class="mini-stat stat-red"><strong>8</strong><span>Claims</span></div>
+            <div class="mini-stat stat-orange"><strong>0</strong><span>P2W</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Worlds / Game Modes (Full Custom 3D Key Art Banners) -->
+    <section class="section container" id="modes">
+      <div class="section-head reveal">
+        <span class="pixel-tag tag-green">CHOOSE YOUR WORLD</span>
+        <h2 class="pixel-heading">3 Epic Modes, Separate Bags</h2>
+        <p>Lobby, Survival, and PvP each keep their own inventory, armor, XP &amp; hearts &mdash; fight freely without risking your Survival loot!</p>
+      </div>
+
+      <div class="modes-grid">
+        <article class="mode-card voxel-card reveal">
+          <div class="mode-art-wrap strip-gold">
+            <img src="assets/mode-lobby.jpg" alt="SKY SMP protected Lobby Hub courtyard with glowing star pedestal" loading="lazy">
+            <span class="mode-pill pill-gold">ADVENTURE &bull; SAFE</span>
+          </div>
+          <div class="mode-body">
+            <h3>Lobby Hub</h3>
+            <p>A peaceful starting hub with zero griefing, void rescue, and interactive NPCs that track you as you walk past.</p>
+            <ul class="pixel-list">
+              <li>5 NPCs: Survival, PvP, Shop, RTP &amp; Rules</li>
+              <li>Live Richest, Online Ping &amp; Credits boards</li>
+              <li>Soulbound <strong>Nether Star</strong> opens your menu</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="mode-card voxel-card reveal">
+          <div class="mode-art-wrap strip-grass">
+            <img src="assets/mode-survival.jpg" alt="SKY SMP Survival base cabin with wheat farm and sheep at sunset" loading="lazy">
+            <span class="mode-pill pill-green">MAIN MODE &bull; SMP</span>
+          </div>
+          <div class="mode-body">
+            <h3>Survival SMP</h3>
+            <p>Spawn randomly on fresh terrain, claim your base chunk by chunk, and pick up right where you logged off.</p>
+            <ul class="pixel-list">
+              <li>1st chunk <strong>FREE</strong> (max 8, <code>$200</code> extra)</li>
+              <li><code>/sethome</code>, <code>/tpa</code> &amp; <code>/rtp</code> (10m cd, <code>$100</code>)</li>
+              <li>One-Player Sleep + Auto-ClearLag (5m)</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="mode-card voxel-card reveal">
+          <div class="mode-art-wrap strip-red">
+            <img src="assets/mode-pvp.jpg" alt="SKY SMP floating Kit PvP sky arena with crossed swords and braziers" loading="lazy">
+            <span class="mode-pill pill-red">KIT PVP &bull; AUTO-RESET</span>
+          </div>
+          <div class="mode-body">
+            <h3>PvP Arena</h3>
+            <p>Leap from the safe platform with fall damage off and battle inside a sky arena that rebuilds itself after fights!</p>
+            <ul class="pixel-list">
+              <li>4 kits via <strong>PvP Kits</strong> NPC or <code>/pvpkit</code></li>
+              <li>Blocks, lava, water &amp; fire reset in <strong>3s</strong></li>
+              <li>15s combat log + <code>+$50</code> kill bounty</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Minecraft Chest/Hotbar PvP Kits (Custom Pixel SVG Icons) -->
+    <section class="section container" id="kits">
+      <div class="section-head reveal">
+        <span class="pixel-tag tag-red">ARENA LOADOUTS</span>
+        <h2 class="pixel-heading">Pick Your Fighter Kit</h2>
+        <p>Your chosen kit saves automatically and re-equips on every respawn (15s switch cooldown).</p>
+      </div>
+
+      <div class="mc-gui-panel voxel-card reveal">
+        <div class="mc-gui-titlebar">
+          <span>PvP Kit Chest</span>
+          <span class="mc-gui-hint">Custom Vector Loadout</span>
+        </div>
+
+        <div class="kit-tabs" role="tablist" aria-label="PvP Kits">
+          <button class="kit-tab active" type="button" role="tab" aria-selected="true" data-kit="warrior">Warrior</button>
+          <button class="kit-tab" type="button" role="tab" aria-selected="false" data-kit="archer">Archer</button>
+          <button class="kit-tab" type="button" role="tab" aria-selected="false" data-kit="tank">Tank</button>
+          <button class="kit-tab" type="button" role="tab" aria-selected="false" data-kit="berserker">Berserker</button>
+        </div>
+
+        <div id="kitPanel" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Season 3 Dimension Portals (Custom 3D Illustrated Gates) -->
+    <section class="section container" id="gates">
+      <div class="section-head reveal">
+        <span class="pixel-tag tag-purple">SEASON 3 PROGRESSION</span>
+        <h2 class="pixel-heading">Dimension Gate Status</h2>
+        <p>Dimensions unlock in chapters so everyone progresses together before endgame gear!</p>
+      </div>
+
+      <div class="gates-grid">
+        <article class="gate-card voxel-card reveal">
+          <div class="gate-art-wrap">
+            <img src="assets/portal-overworld.jpg" alt="Sunny floating Overworld island gate" loading="lazy">
+            <span class="gate-badge gate-open">OPEN</span>
+          </div>
+          <h3>Overworld &amp; PvP</h3>
+          <p>Lobby, Survival SMP, Claims, Economy &amp; Kit PvP Arena are live!</p>
+        </article>
+
+        <article class="gate-card voxel-card reveal">
+          <div class="gate-art-wrap gate-wrap-locked">
+            <img src="assets/portal-nether.jpg" alt="Glowing purple Nether portal frame" loading="lazy">
+            <span class="gate-badge gate-locked">LOCKED</span>
+          </div>
+          <h3>The Nether</h3>
+          <p>Sealed until Phase 2! Unlock countdown drops on Discord.</p>
+        </article>
+
+        <article class="gate-card voxel-card reveal">
+          <div class="gate-art-wrap gate-wrap-locked">
+            <img src="assets/portal-end.jpg" alt="End portal frame with glowing emerald eyes" loading="lazy">
+            <span class="gate-badge gate-locked">LOCKED</span>
+          </div>
+          <h3>The End</h3>
+          <p>Eye-of-Ender frames locked until the community Dragon Fight!</p>
+        </article>
+
+        <article class="gate-card voxel-card reveal">
+          <div class="gate-art-wrap">
+            <img src="assets/portal-vps.jpg" alt="Floating cyan and orange crystal server beacon" loading="lazy">
+            <span class="gate-badge gate-soon">SOON</span>
+          </div>
+          <h3>24/7 VPS Boost</h3>
+          <p>Dedicated cloud server with more slots &amp; seasonal trophies.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Commands Spellbook Teaser (Full list on commands.html) -->
+    <section class="section container" id="commands">
+      <div class="cmd-teaser voxel-card reveal">
+        <div class="cmd-teaser-copy">
+          <span class="pixel-tag tag-orange">PLAYER SPELLBOOK</span>
+          <h2 class="pixel-heading-sm">All 24 Server Commands</h2>
+          <p>Browse Hub, Survival, Claims, Economy, PvP &amp; Social commands with live search, cost/cooldown tags, and one-tap copy on our dedicated Spellbook page.</p>
+          <div class="cmd-chip-row" aria-label="Popular commands preview">
+            <button class="cmd-chip" type="button" data-cmd="/menu">/menu</button>
+            <button class="cmd-chip" type="button" data-cmd="/rtp">/rtp</button>
+            <button class="cmd-chip" type="button" data-cmd="/claim">/claim</button>
+            <button class="cmd-chip" type="button" data-cmd="/pvpkit">/pvpkit</button>
+            <button class="cmd-chip" type="button" data-cmd="/daily">/daily</button>
+          </div>
+        </div>
+        <div class="cmd-teaser-actions">
+          <a class="voxel-btn btn-orange btn-lg" href="commands.html">Open Spellbook &rarr;</a>
+          <div class="cmd-cat-links">
+            <a href="commands.html?cat=survival">Survival</a>
+            <a href="commands.html?cat=economy">Shop &amp; $</a>
+            <a href="commands.html?cat=pvp">PvP</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rules (Notice Board) -->
+    <section class="section container" id="rules">
+      <div class="section-head reveal">
+        <span class="pixel-tag tag-amber">SPAWN NOTICE BOARD</span>
+        <h2 class="pixel-heading">Server Rules</h2>
+        <p>Synced with our in-game <code>/rules</code> board. Spot a rule-breaker? Use <code>/report &lt;player&gt; &lt;reason&gt;</code>.</p>
+      </div>
+
+      <div class="rules-grid">
+        <article class="rule-card voxel-card reveal">
+          <h3><span class="rule-badge rb-orange">1</span> Respect &amp; Fair Play</h3>
+          <ul>
+            <li>Be respectful to all players and staff.</li>
+            <li>No harassment, hate speech, threats, or chat spam.</li>
+            <li>No advertising other servers or sharing personal info.</li>
+          </ul>
+        </article>
+        <article class="rule-card voxel-card reveal">
+          <h3><span class="rule-badge rb-red">2</span> No Cheating</h3>
+          <ul>
+            <li>No hacked clients, x-ray, killaura, fly, or autoclickers.</li>
+            <li>Do not exploit bugs, dupes, or glitches &mdash; report them instead.</li>
+            <li>No alts to bypass bans, mutes, or cooldowns.</li>
+          </ul>
+        </article>
+        <article class="rule-card voxel-card reveal">
+          <h3><span class="rule-badge rb-green">3</span> Survival World</h3>
+          <ul>
+            <li>No griefing, stealing, or trapping other players' bases.</li>
+            <li>Respect other players' builds and surrounding land.</li>
+            <li>Use <code>/sethome</code>, <code>/tpa</code>, <code>/rtp</code> &amp; <code>/shop</code> fairly.</li>
+          </ul>
+        </article>
+        <article class="rule-card voxel-card reveal">
+          <h3><span class="rule-badge rb-red">4</span> PvP Arena</h3>
+          <ul>
+            <li>Fair fights only &mdash; no hacks or safe-zone edge abuse.</li>
+            <li>Combat logging (15s tag) kills you &amp; clears arena loot.</li>
+            <li>Arena resets after fights; no spawn camping.</li>
+          </ul>
+        </article>
+        <article class="rule-card voxel-card reveal">
+          <h3><span class="rule-badge rb-orange">5</span> Economy &amp; Trades</h3>
+          <ul>
+            <li>No scamming players during trades or <code>/tpa</code> deals.</li>
+            <li>No kill-farming with friends or alts for PvP rewards.</li>
+          </ul>
+        </article>
+        <article class="rule-card voxel-card reveal">
+          <h3><span class="rule-badge rb-dark">6</span> Punishments</h3>
+          <ul>
+            <li>Follow staff directions and keep disputes polite.</li>
+            <li>Ladder: Warning &rarr; Mute &rarr; Kick &rarr; Ban.</li>
+            <li>Severe cheating or griefing = instant ban.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Economy + Crew Split -->
+    <section class="section container split-grid">
+      <div class="voxel-card econ-card reveal">
+        <span class="pixel-tag tag-green">EMERALD LEDGER</span>
+        <h2 class="pixel-heading-sm">Balanced Economy</h2>
+        <div class="econ-list">
+          <div class="econ-row"><span>Start Balance</span><strong>$500</strong></div>
+          <div class="econ-row"><span><code>/daily</code> Streak</span><strong>$250&ndash;$450</strong></div>
+          <div class="econ-row"><span>PvP Kill Bounty</span><strong>+$50</strong></div>
+          <div class="econ-row"><span>First Land Claim</span><strong class="free-pill">FREE</strong></div>
+          <div class="econ-row"><span>Extra Claim (max 8)</span><strong>$200</strong></div>
+          <div class="econ-row"><span><code>/rtp</code> (10m cd)</span><strong>$100</strong></div>
+          <div class="econ-row"><span>Extra Home (max 3)</span><strong>$150</strong></div>
+          <div class="econ-row"><span><code>/tpa</code> Accept Fee</span><strong>$15</strong></div>
+        </div>
+      </div>
+
+      <div class="voxel-card crew-card reveal">
+        <span class="pixel-tag tag-orange">SERVER CREW</span>
+        <h2 class="pixel-heading-sm">Who Built Season 3</h2>
+        <div class="crew-list">
+          <div class="crew-member">
+            <button class="avatar-btn" id="chrizAvatarBtn" type="button" aria-label="chriz3656 Owner Avatar">
+              <img class="crew-logo crew-avatar-owner" src="https://avatars.githubusercontent.com/u/238507155?v=4" alt="chriz3656 avatar" referrerpolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.src='assets/sky-smp-logo.jpg'">
+            </button>
+            <div>
+              <strong>chriz3656 <span class="rank-badge rank-admin">ADMIN</span></strong>
+              <p>Creator, Owner &amp; Head Builder</p>
+            </div>
+          </div>
+          <div class="crew-member">
+            <img class="crew-logo" src="assets/portal-vps.jpg" alt="Gemini Helium AI Builder">
+            <div>
+              <strong>Gemini Helium (AI) <span class="rank-badge rank-builder">DEV</span></strong>
+              <p>Plugin Engineer &amp; System Architect</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="discord-box">
+          <strong>Ready to join the squad?</strong>
+          <p>Grab your allowlist spot, vote on Nether unlock day, and share your best builds!</p>
+          <a class="voxel-btn btn-discord" href="https://discord.gg/BvKnZB9xZj" target="_blank" rel="noopener noreferrer">
+            discord.gg/BvKnZB9xZj
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section container" id="faq">
+      <div class="section-head reveal">
+        <span class="pixel-tag tag-green">QUICK START</span>
+        <h2 class="pixel-heading">How To Hop On</h2>
+      </div>
+
+      <div class="faq-list reveal">
+        <details class="faq-item voxel-card" open>
+          <summary>How do I join on Mobile, PC, or Tablet?</summary>
+          <p>Open Minecraft: Bedrock Edition <strong>1.26.70</strong> &rarr; <strong>Play</strong> &rarr; <strong>Servers</strong> &rarr; <strong>Add Server</strong>. Type <code>play.skyrealm.fun</code> as the address and <code>19132</code> as the port &mdash; or smash the green <strong>PLAY NOW</strong> button at the top!</p>
+        </details>
+        <details class="faq-item voxel-card">
+          <summary>Why does it say I'm not allowlisted?</summary>
+          <p>Season 3 is in private testing with Xbox Live auth turned on to keep out griefers. Hop in Discord and send your exact Xbox gamertag so <strong>chriz3656</strong> can add you right away.</p>
+        </details>
+        <details class="faq-item voxel-card">
+          <summary>Why is there a 5-second timer when leaving Survival?</summary>
+          <p>Stand still for 5 seconds when heading back to Lobby or PvP so nobody escapes fights mid-swing. Moving cancels the countdown cleanly.</p>
+        </details>
+        <details class="faq-item voxel-card">
+          <summary>Will I lose Survival items in the PvP Arena?</summary>
+          <p>Nope! Lobby, Survival, and PvP each have their own separate inventory, armor, XP &amp; effects. When you head back to Survival, you spawn right where you left off.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- Grassy Footer with Hidden Creeper Easter Egg -->
+  <footer class="site-footer">
+    <div class="footer-grass-trim">
+      <button class="creeper-peek" id="creeperEgg" type="button" aria-label="Suspicious green block peeking from the grass" title="Wait... do you hear hissing?">
+        <svg viewBox="0 0 16 16" width="26" height="26" aria-hidden="true">
+          <rect width="16" height="16" fill="#22c55e" stroke="#14532d" stroke-width="1"/>
+          <rect x="2" y="2" width="2" height="2" fill="#4ade80"/>
+          <rect x="12" y="3" width="2" height="2" fill="#16a34a"/>
+          <rect x="3" y="4" width="3" height="3" fill="#0f172a"/>
+          <rect x="10" y="4" width="3" height="3" fill="#0f172a"/>
+          <rect x="6" y="7" width="4" height="3" fill="#0f172a"/>
+          <rect x="4" y="9" width="2" height="5" fill="#0f172a"/>
+          <rect x="10" y="9" width="2" height="5" fill="#0f172a"/>
+          <rect x="6" y="10" width="4" height="2" fill="#0f172a"/>
+        </svg>
+      </button>
+    </div>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img class="brand-logo-mini" src="assets/sky-smp-logo.jpg" alt="SKY SMP">
+        <div>
+          <strong>SKY SMP &bull; Season 3</strong>
+          <p><code>play.skyrealm.fun:19132</code> &bull; Bedrock 1.26.70 &bull; PowerNukkitX</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#modes">Worlds</a>
+        <a href="#kits">Kits</a>
+        <a href="commands.html">Commands</a>
+        <a href="#rules">Rules</a>
+        <a href="https://discord.gg/BvKnZB9xZj" target="_blank" rel="noopener noreferrer">Discord</a>
+      </div>
+    </div>
+    <div class="container footer-legal">
+      <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+      <button class="secrets-pill" id="secretsBtn" type="button" aria-haspopup="dialog">Secrets: 0/6</button>
+    </div>
+  </footer>
+
+  <!-- Secrets Tracker Modal (<dialog>) -->
+  <dialog class="secrets-dialog voxel-card" id="secretsDialog" aria-labelledby="secretsTitle">
+    <div class="secrets-head">
+      <h2 id="secretsTitle">Hidden Easter Eggs</h2>
+      <button class="voxel-icon-btn" id="closeSecrets" type="button" aria-label="Close">&times;</button>
+    </div>
+    <p class="secrets-sub">Find all 6 playful secrets across the Home &amp; Commands pages!</p>
+    <ul class="secrets-list" id="secretsList"></ul>
+  </dialog>
+
+  <div class="egg-banner" id="eggBanner" role="status" aria-live="polite" hidden></div>
+  <!-- Sparkle particle container & toast -->
+  <div class="particles" id="particles" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
